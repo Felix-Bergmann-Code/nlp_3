@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+*.pdf
+# part 3: prepared data (rebuilt by `python -m part3.prepare`), LoRA adapters and model caches stay on Snellius
+part3/data/
+part3/results/**/adapter/
+part3/results/**/*.safetensors
+part3/results/**/*.bin

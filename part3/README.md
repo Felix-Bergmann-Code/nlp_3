@@ -50,8 +50,13 @@ squeue -u $USER                      # progress; logs in part3/results/slurm/
 | `lora_final.job` (5 folds, after the sweep) | 5 in parallel | ~1.5 h in total |
 | `eval_extra.job` (after all others) | 1 | ~0.5 h |
 
-About 6–7 A100 hours ≈ **800–900 SBU** (128 SBU per A100 hour; Slurm bills the time actually used, not the
-`--time` limit). Every script skips finished results, so a job that hits its time limit can be resubmitted as is.
+We budgeted 6–7 A100 hours ≈ **800–900 SBU** (128 SBU per A100 hour; Slurm bills the time actually used, not the
+`--time` limit). The actual run needed far less: about 2 A100 hours of measured run time (~250 SBU, plus model
+loading and job start-up; the notebook's compute appendix has the breakdown). Every script skips finished results,
+so a job that hits its time limit can be resubmitted as is.
+
+`setup.sh` installs with `python -m pip`: the course venv on Snellius has no pip of its own, so a bare `pip` installs
+into another Python and the jobs then fail with `No module named 'transformers'`.
 
 Bring the results back (small: predictions, logs, metadata; the LoRA adapters stay on Snellius) and run the notebook:
 

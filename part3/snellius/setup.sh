@@ -7,7 +7,10 @@
 set -euo pipefail
 source "${VENV:-$HOME/envs/nlp1-2026}/bin/activate"
 export NLP_PRIOR_REPO="${NLP_PRIOR_REPO:-$HOME/nlp_project2}"
-pip install --quiet "transformers>=4.56" peft accelerate sentencepiece sacremoses protobuf
+# python -m pip: a bare `pip` can belong to another Python (e.g. ~/.local or a module) and install outside the venv
+python -m pip --version >/dev/null 2>&1 || python -m ensurepip --upgrade
+python -m pip install --quiet "transformers>=4.56" peft accelerate sentencepiece sacremoses protobuf
+python -c "import transformers, peft; print('transformers', transformers.__version__, '| peft', peft.__version__)"
 python - <<'PY'
 from huggingface_hub import snapshot_download
 models = ["Qwen/Qwen2.5-0.5B-Instruct", "HuggingFaceTB/SmolLM2-360M-Instruct", "Qwen/Qwen2.5-1.5B-Instruct",
